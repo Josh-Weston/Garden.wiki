@@ -8,7 +8,7 @@ In this application, Nginx acts as a reverse proxy server for directing traffic 
 #How to use Nginx
     sudo apt-get install nginx
 
-By default, Nginx serves pages from /usr/share/nginx/www, but most linus admins tend to more familiar with the location /var/www. It does not matter where you keep the files as long as you choose as convention and stick to it. The location of the files will be referenced in the configuration file.
+By default, Nginx serves pages from /usr/share/nginx/www, but most linus admins tend to more familiar with the location /var/www. It does not matter where you keep the files as long as you choose as convention and stick to it. The location of the files will be referenced in the configuration file. So basically, build your site pages wherever you want, you will just need to reference them in the configuration file.
 
 Nginx uses the directory /etc/nginx/sites-available/ to store configuration files for virtual hosts. On starting up, it will check another directory /etc/nginx/sites-enabled/, and usually these files are symbolic links to the configuration files in sites-available. If a file exists there, it will load the configuration file.
 
@@ -16,5 +16,51 @@ Nginx uses the directory /etc/nginx/sites-available/ to store configuration file
 
 >sites-enabled = All of the sites that are currently enabled for accessing
 
+#Edit the configuration file
+Go to /etc/nginx/sites-available/nginxhtml to edit the file.
 
+This is a sample configuration file.
 
+    server {
+        listen 80 default_server;
+        root /var/www/html/web;
+
+        //main directory
+        location / {
+            index index.html;
+        }
+
+        //Forwarding to another port
+        location /node {
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header Host $http_host;
+            proxy-set-header X-NginX-Proxy true;
+            proxy_pass http:127.0.0.1:5000;
+            proxy_redirect off;
+        }
+
+        //Subdirectory
+        location /sub {
+            index index2.html
+        }
+    }
+
+Note: You should reload nginx after each configuration change with the following command:
+
+    service nginx reload
+
+#Start and stop server
+    sudo service nginx stop
+    sudo service nginx start
+
+Note: if you get "start failed", you can run the next command to test the configuration file, which will display any erros with details
+
+    sudo nginx -c /etc/nginx/nginx.conf -t
+
+Note: if you haven't created a symbolic link between the sites-available and sites-enabled folders you should do so now.
+
+    cd /etc/nginx/sites-enabled
+    sudo ln -s /etc/nginx/sites-available/nginxhtml
+    sudo service nginx start
+
+The "ln -s" portion of the command tells linux to make a symbolic link between the current directory and the configuration file found in sites-available. This is how nginx knows which sites are available to be served. Nginx will check sites-available for symbolic links and begin serving the corresponding pages.
