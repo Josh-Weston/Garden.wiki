@@ -1,1 +1,2 @@
 # Communication Methods
+I wonder if it would be easier if Python read from the Arduino, which posted a file, and then pinged the Raspberry PI to go read the file. This way I wouldn't need to worry about protocols, but I don't know how many Adruinos could be set-up in this way.
