@@ -64,3 +64,13 @@ Note: if you haven't created a symbolic link between the sites-available and sit
     sudo service nginx start
 
 The "ln -s" portion of the command tells linux to make a symbolic link between the current directory and the configuration file found in sites-available. This is how nginx knows which sites are available to be served. Nginx will check sites-available for symbolic links and begin serving the corresponding pages.
+
+#Frameworks
+With Nginx up and running, there is a wide choice of frameworks or programming languages to choose from that will expose APIs to the HTML page. You can leverage the Nginx location blocks (virtual directories identified in the configuration file) to mix and match programming languages to delivery rich content to simple HTML pages using jQuery. Some of the options are:
+
+* Python
+* Node.js
+* .NET and ASP.MVC
+* PHP
+
+For simplicity, we will use Node.js for this applicaiton.
