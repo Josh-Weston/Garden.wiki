@@ -57,7 +57,7 @@ Note: if you get "start failed", you can run the next command to test the config
 
     sudo nginx -c /etc/nginx/nginx.conf -t
 
-Note: if you haven't created a symbolic link between the sites-available and sites-enabled folders you should do so now.
+Note: if you haven't created a symbolic link between the sites-available and sites-enabled folders you should do so now. `nginxhtml` is the configuration file for the site, no extension is used.
 
     cd /etc/nginx/sites-enabled
     sudo ln -s /etc/nginx/sites-available/nginxhtml
