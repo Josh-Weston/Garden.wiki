@@ -100,3 +100,6 @@ This is a sample of an index.js file. Notice how everything is written in JavaSc
 #Running index.js
 We now simply need to tell Node.js to begin running the application and listen on port 5000 for requests from NGINX.
     node index.js
+
+#Stopping index.js
+In the command-line use `ctrl + c`.
