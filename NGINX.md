@@ -17,6 +17,10 @@ Nginx uses the directory /etc/nginx/sites-available/ to store configuration file
 >sites-enabled = All of the sites that are currently enabled for accessing
 
 #Edit the configuration file
+We need to create configuation files so NGINX knows how to handle incoming requests.
+
+Create a new configuration file
+`sudo touch /etc/nginx/sites-available/nginxhtml`
 Go to /etc/nginx/sites-available/nginxhtml to edit the file.
 
 This is a sample configuration file.
